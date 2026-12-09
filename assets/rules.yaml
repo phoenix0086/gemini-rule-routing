@@ -1,0 +1,41 @@
+# Profile Enhancement Rules Template for Clash Verge
+# Unified routing for Gemini.app + Antigravity + Google AI Studio (browser) -> 谷歌服务
+# Group members are subscription node names; replace the placeholders in groups.yaml.
+# 2026-12-09: keep GEOSITE,google so browser AI Studio and its Google backends stay in 谷歌服务.
+# Added Antigravity process-path rules and AI Studio backend domains.
+
+prepend:
+  # --- App processes (cover every host these apps contact) ---
+  - 'PROCESS-NAME,Gemini,谷歌服务'
+  - 'PROCESS-NAME,agy,谷歌服务'
+  - 'PROCESS-PATH,/Applications/Antigravity.app/Contents/Resources/bin/language_server,谷歌服务'
+  - 'PROCESS-PATH-REGEX,(?i)^/Applications/Antigravity\.app/,谷歌服务'
+  # --- Login / OAuth (shared by all three) ---
+  - 'DOMAIN,accounts.google.com,谷歌服务'
+  - 'DOMAIN,oauth2.googleapis.com,谷歌服务'
+  # --- Gemini ---
+  - 'DOMAIN-SUFFIX,gemini.google.com,谷歌服务'
+  - 'DOMAIN-SUFFIX,bard.google.com,谷歌服务'
+  - 'DOMAIN,one.google.com,谷歌服务'
+  - 'DOMAIN,robinfrontend-pa.googleapis.com,谷歌服务'
+  - 'DOMAIN,webchannel-robinfrontend-pa.googleapis.com,谷歌服务'
+  - 'DOMAIN,accountlinking-pa.googleapis.com,谷歌服务'
+  - 'DOMAIN,directpath-pa.googleapis.com,谷歌服务'
+  - 'DOMAIN,signaler-pa.googleapis.com,谷歌服务'
+  - 'DOMAIN,clients6.google.com,谷歌服务'
+  # --- Google AI Studio (browser) ---
+  - 'DOMAIN,aistudio.google.com,谷歌服务'
+  - 'DOMAIN,alkalimakersuite-pa.clients6.google.com,谷歌服务'
+  - 'DOMAIN,generativelanguage.googleapis.com,谷歌服务'
+  # --- Antigravity ---
+  - 'DOMAIN,daily-cloudcode-pa.googleapis.com,谷歌服务'
+  - 'DOMAIN,cloudcode-pa.googleapis.com,谷歌服务'
+  - 'DOMAIN,aicode.googleapis.com,谷歌服务'
+  - 'DOMAIN-SUFFIX,antigravity.google,谷歌服务'
+  # --- Google IP without SNI on 443 ---
+  - 'GEOSITE,google,谷歌服务'
+  - 'AND,((DOMAIN-REGEX,^$),(DST-PORT,443),(IP-ASN,15169,no-resolve)),谷歌服务'
+
+append: []
+
+delete: []
